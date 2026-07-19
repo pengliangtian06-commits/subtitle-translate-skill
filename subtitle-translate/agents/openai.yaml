@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subtitle Translate"
+  short_description: "Safe subtitle translation with QA"
+  default_prompt: "Translate this subtitle file with timing and markup preserved, then validate the output."
