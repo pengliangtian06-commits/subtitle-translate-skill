@@ -65,6 +65,7 @@ def validate_cues(source, translated):
 
 def apply_translations(path, trans, output):
     data, enc, fmt, cues=parse(path); by={str(k):str(v) for k,v in trans.items()}
+    newline = "\r\n" if "\r\n" in data else "\n"
     if set(by)!={c.id for c in cues}: raise ValueError("translations JSON 必须且只能包含每个 cue ID")
     original=[Cue(c.id,by[c.id],c.start,c.end) for c in cues]; errors=validate_cues(cues,original)
     if errors: raise ValueError("; ".join(errors))
@@ -81,7 +82,8 @@ def apply_translations(path, trans, output):
                 idx+=1; p=line.split(",",9); p[9]=by[cues[idx-1].id]; line=",".join(p)
             lines.append(line)
         result="\n".join(lines)
-    Path(output).write_text(result,encoding="utf-8")
+    if newline != "\n": result = result.replace("\n", newline)
+    Path(output).write_text(result,encoding="utf-8", newline="")
 
 def api_translate(cues,target,glossary):
     key=os.environ.get("OPENAI_API_KEY");
