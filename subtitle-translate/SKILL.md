@@ -25,7 +25,7 @@ For a standalone run, use `translate` instead of manually preparing JSON:
 
 `OPENAI_API_KEY=... python scripts/subtitle_translate.py translate INPUT --target zh-Hans --output OUTPUT --glossary terms.txt`
 
-The script uses an OpenAI-compatible Responses API endpoint (override with `OPENAI_BASE_URL`) and `OPENAI_MODEL` (default `gpt-4o-mini`). Never put API keys in files or command history. For high-stakes publication, use a stronger model and human review; no automatic system can guarantee “无误”.
+The script uses an OpenAI-compatible Chat Completions endpoint (override with `OPENAI_BASE_URL`) and `OPENAI_MODEL` (default `gpt-4o-mini`). Never put API keys in files or command history. For high-stakes publication, use a stronger model and human review; no automatic system can guarantee “无误”.
 
 ## Output rules
 
